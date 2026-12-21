@@ -1,4 +1,4 @@
-El código mostrado es para una placa NUCLEO-G491RE
+El código mostrado es para una placa NUCLEO-G491RE.
 Para esta práctica vamos a necesitar 4 documentos de soporte
 1) RM0440 Reference manual
 2) Hoja de información del STM32G491xE
