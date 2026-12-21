@@ -1,0 +1,49 @@
+*/
+
+#include <stdint.h>
+
+#define BASE_PERIFERICA         (0x40000000UL)
+
+#define BASE_PERIF_AHB1         (BASE_PERIFERICA + 0x00020000UL)  //0x40020000UL
+
+#define BASE_PERIF_AHB2         (BASE_PERIFERICA + 0x08000000UL)  //0x48000000
+
+#define BASE_RCC     	        (BASE_PERIF_AHB1 + 0X00001000UL)                                   //0X40021000
+
+#define GPIOABASE				(BASE_PERIF_AHB2 + 0x00000000UL)
+
+#define GPIOBBASE				(BASE_PERIF_AHB2 + 0x00000400UL)
+
+
+
+#define RCC_AHB2ENR (*(volatile uint32_t*)(BASE_RCC + 0x0000004CUL)) //CONTROLA EL MODO DEL PIN
+//#define RCC_AHB2ENR (*(volatile uint32_t*)(0x4002104C)) //CONTROLA EL MODO DEL PIN
+
+
+//GPIOA REGISTER
+#define GPIOA_MODER (*(volatile uint32_t*)(GPIOABASE + 0x00000000UL)) //CONTROLA EL MODO DEL PIN
+//#define GPIOA_MODER (*(volatile uint32_t*)(0x48000000)) //CONTROLA EL MODO DEL PIN
+
+
+//#define GPIOA_BSRR  (*(volatile uint32_t*)(GPIOABASE + 0x18U)) //set reset pinb
+#define GPIOA_BSRR  (*(volatile uint32_t*)(0x48000018UL)) //set reset pinb
+
+
+int main(void)
+{
+	int i;
+	RCC_AHB2ENR |= 0x01;
+	GPIOA_MODER &= ~(3U << (5 * 2));
+	GPIOA_MODER |=  (1U << (5 * 2));
+
+
+	while(1){
+	  GPIOA_BSRR = (1U << 5);
+	  for (i=1;i<100000;i++);
+	  GPIOA_BSRR = (1U << (5 + 16));
+	  for (i=1;i<100000;i++);
+	}
+
+	/* Loop forever */
+
+}
